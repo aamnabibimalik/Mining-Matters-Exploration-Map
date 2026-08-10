@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta
+    name="description"
+    content="Critical Mineral Quest: Explore Canada - an interactive educational game about Canadian critical minerals."
+  />
+
+  <title>Critical Mineral Quest: Explore Canada</title>
+
+  <!-- Our CSS file -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- =========================
+       WELCOME SCREEN
+  ========================== -->
+  <section id="welcome-screen" class="screen active-screen">
+
+    <div class="welcome-container">
+
+      <p class="eyebrow">Junior Explorer Challenge</p>
+
+      <h1>Critical Mineral Quest</h1>
+
+      <h2>Explore Canada</h2>
+
+      <p class="welcome-text">
+        Canada is home to minerals that help power phones, electric vehicles,
+        buildings, clean technology and much more.
+      </p>
+
+      <p class="welcome-text">
+        Your mission is to travel across Canada, discover six important
+        minerals, collect them in your Explorer Backpack and remember what
+        makes each one special.
+      </p>
+
+      <div class="mission-box">
+        <h3>Your Mission</h3>
+
+        <p>
+          Find all 6 minerals hidden across Canada.
+        </p>
+
+        <p>
+          Read the clues and facts carefully.
+        </p>
+
+        <p>
+          Complete the final Mineral Challenge.
+        </p>
+      </div>
+
+      <button id="start-button" class="primary-button">
+        Start Adventure
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       EXPLORATION SCREEN
+  ========================== -->
+  <section id="explore-screen" class="screen">
+
+    <header class="game-header">
+
+      <div>
+        <p class="eyebrow">Critical Mineral Quest</p>
+        <h1>Explore Canada</h1>
+      </div>
+
+      <div class="progress-area">
+        <p>
+          Minerals Found:
+          <span id="mineral-count">0</span>/6
+        </p>
+
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+    </header>
+
+
+    <main class="game-layout">
+
+      <!-- =========================
+           CANADA MAP / EXPLORATION AREA
+      ========================== -->
+      <section class="map-section">
+
+        <div class="section-heading">
+
+          <h2>Choose an Exploration Site</h2>
+
+          <p>
+            Select a glowing location to discover a Canadian mineral.
+          </p>
+
+        </div>
+
+
+        <div id="canada-map" class="canada-map">
+
+          <!--
+            IMPORTANT:
+            These are currently simple location buttons.
+
+            In the next parts, CSS will place them around
+            a Canada-style map and JavaScript will make
+            each one open the mineral information card.
+          -->
+
+
+          <!-- NICKEL -->
+          <button
+            class="map-location"
+            data-mineral="nickel"
+            id="location-nickel"
+            aria-label="Explore Nickel"
+          >
+            <span class="location-marker"></span>
+            <span class="location-label">Site 1</span>
+          </button>
+
+
+          <!-- COPPER -->
+          <button
+            class="map-location"
+            data-mineral="copper"
+            id="location-copper"
+            aria-label="Explore Copper"
+          >
+            <span class="location-marker"></span>
+            <span class="location-label">Site 2</span>
+          </button>
+
+
+          <!-- LITHIUM -->
+          <button
+            class="map-location"
+            data-mineral="lithium"
+            id="location-lithium"
+            aria-label="Explore Lithium"
+          >
+            <span class="location-marker"></span>
+            <span class="location-label">Site 3</span>
+          </button>
+
+
+          <!-- GRAPHITE -->
+          <button
+            class="map-location"
+            data-mineral="graphite"
+            id="location-graphite"
+            aria-label="Explore Graphite"
+          >
+            <span class="location-marker"></span>
+            <span class="location-label">Site 4</span>
+          </button>
+
+
+          <!-- POTASH -->
+          <button
+            class="map-location"
+            data-mineral="potash"
+            id="location-potash"
+            aria-label="Explore Potash"
+          >
+            <span class="location-marker"></span>
+            <span class="location-label">Site 5</span>
+          </button>
+
+
+          <!-- COBALT -->
+          <button
+            class="map-location"
+            data-mineral="cobalt"
+            id="location-cobalt"
+            aria-label="Explore Cobalt"
+          >
+            <span class="location-marker"></span>
+            <span class="location-label">Site 6</span>
+          </button>
+
+        </div>
+
+      </section>
+
+
+      <!-- =========================
+           EXPLORER BACKPACK
+      ========================== -->
+      <aside class="backpack-section">
+
+        <div class="backpack-card">
+
+          <div class="backpack-title">
+            <span class="backpack-icon">🎒</span>
+
+            <div>
+              <p class="eyebrow">Explorer Gear</p>
+              <h2>Mineral Backpack</h2>
+            </div>
+          </div>
+
+
+          <p class="backpack-description">
+            Every mineral you discover will appear here.
+          </p>
+
+
+          <div id="backpack-list" class="backpack-list">
+
+            <div class="backpack-item locked" id="backpack-nickel">
+              <span class="backpack-number">1</span>
+              <span class="backpack-name">???</span>
+            </div>
+
+            <div class="backpack-item locked" id="backpack-copper">
+              <span class="backpack-number">2</span>
+              <span class="backpack-name">???</span>
+            </div>
+
+            <div class="backpack-item locked" id="backpack-lithium">
+              <span class="backpack-number">3</span>
+              <span class="backpack-name">???</span>
+            </div>
+
+            <div class="backpack-item locked" id="backpack-graphite">
+              <span class="backpack-number">4</span>
+              <span class="backpack-name">???</span>
+            </div>
+
+            <div class="backpack-item locked" id="backpack-potash">
+              <span class="backpack-number">5</span>
+              <span class="backpack-name">???</span>
+            </div>
+
+            <div class="backpack-item locked" id="backpack-cobalt">
+              <span class="backpack-number">6</span>
+              <span class="backpack-name">???</span>
+            </div>
+
+          </div>
+
+
+          <button
+            id="challenge-button"
+            class="primary-button"
+            disabled
+          >
+            Find All 6 Minerals First
+          </button>
+
+        </div>
+
+      </aside>
+
+    </main>
+
+  </section>
+
+
+  <!-- =========================
+       MINERAL INFORMATION POPUP
+  ========================== -->
+  <div
+    id="mineral-modal"
+    class="modal"
+    aria-hidden="true"
+  >
+
+    <div class="modal-overlay"></div>
+
+    <div
+      class="modal-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="mineral-name"
+    >
+
+      <button
+        id="close-modal"
+        class="close-button"
+        aria-label="Close mineral information"
+      >
+        ×
+      </button>
+
+
+      <div class="mineral-card-layout">
+
+        <!-- Mineral image -->
+        <div class="mineral-image-area">
+
+          <img
+            id="mineral-image"
+            src=""
+            alt=""
+          />
+
+        </div>
+
+
+        <!-- Mineral information -->
+        <div class="mineral-information">
+
+          <p id="mineral-location" class="mineral-location">
+            Canada
+          </p>
+
+          <h2 id="mineral-name">
+            Mineral Name
+          </h2>
+
+          <p id="mineral-description">
+            Mineral description will appear here.
+          </p>
+
+
+          <div class="fact-grid">
+
+            <div class="fact-card">
+              <h3>What is it used for?</h3>
+              <p id="mineral-use">
+                Mineral use
+              </p>
+            </div>
+
+
+            <div class="fact-card">
+              <h3>Why does it matter?</h3>
+              <p id="mineral-importance">
+                Mineral importance
+              </p>
+            </div>
+
+          </div>
+
+
+          <div class="did-you-know">
+
+            <h3>Did You Know?</h3>
+
+            <p id="mineral-fun-fact">
+              Fun mineral fact.
+            </p>
+
+          </div>
+
+
+          <button
+            id="collect-button"
+            class="primary-button"
+          >
+            Add to Backpack
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       CHALLENGE SCREEN
+  ========================== -->
+  <section id="challenge-screen" class="screen">
+
+    <div class="challenge-container">
+
+
+      <!-- Challenge Intro -->
+      <div
+        id="challenge-intro"
+        class="challenge-panel"
+      >
+
+        <p class="eyebrow">
+          Final Mission
+        </p>
+
+        <h1>
+          The Mineral Challenge
+        </h1>
+
+        <p>
+          You collected all six minerals.
+          Now let's see how much you remember.
+        </p>
+
+        <p>
+          Match each mineral to the correct clue or use.
+        </p>
+
+        <button
+          id="begin-challenge-button"
+          class="primary-button"
+        >
+          Begin Challenge
+        </button>
+
+      </div>
+
+
+      <!-- =========================
+           MATCHING GAME
+      ========================== -->
+      <div
+        id="matching-game"
+        class="challenge-panel hidden"
+      >
+
+        <div class="challenge-header">
+
+          <div>
+            <p class="eyebrow">
+              Challenge 1
+            </p>
+
+            <h2>
+              Match the Mineral
+            </h2>
+          </div>
+
+
+          <div class="score-display">
+            Score:
+            <span id="matching-score">0</span>
+          </div>
+
+        </div>
+
+
+        <p class="challenge-instructions">
+          Choose the mineral that best matches each clue.
+        </p>
+
+
+        <div
+          id="matching-question-area"
+          class="question-card"
+        >
+
+          <p class="question-number">
+            Question
+            <span id="matching-question-number">1</span>
+            of 6
+          </p>
+
+          <h3 id="matching-clue">
+            Mineral clue appears here.
+          </h3>
+
+
+          <div
+            id="matching-options"
+            class="answer-grid"
+          >
+            <!-- JavaScript adds answer buttons here -->
+          </div>
+
+
+          <div
+            id="matching-feedback"
+            class="feedback"
+          ></div>
+
+        </div>
+
+      </div>
+
+
+      <!-- =========================
+           TRUE OR FALSE
+      ========================== -->
+      <div
+        id="true-false-game"
+        class="challenge-panel hidden"
+      >
+
+        <div class="challenge-header">
+
+          <div>
+            <p class="eyebrow">
+              Challenge 2
+            </p>
+
+            <h2>
+              Mineral Myth Buster
+            </h2>
+          </div>
+
+
+          <div class="score-display">
+            Score:
+            <span id="true-false-score">0</span>
+          </div>
+
+        </div>
+
+
+        <p class="challenge-instructions">
+          Decide whether each statement is true or false.
+        </p>
+
+
+        <div class="question-card">
+
+          <p class="question-number">
+            Question
+            <span id="true-false-question-number">1</span>
+            of 4
+          </p>
+
+          <h3 id="true-false-question">
+            Statement appears here.
+          </h3>
+
+
+          <div class="true-false-buttons">
+
+            <button
+              class="answer-button true-button"
+              data-answer="true"
+            >
+              True
+            </button>
+
+            <button
+              class="answer-button false-button"
+              data-answer="false"
+            >
+              False
+            </button>
+
+          </div>
+
+
+          <div
+            id="true-false-feedback"
+            class="feedback"
+          ></div>
+
+        </div>
+
+      </div>
+
+
+      <!-- =========================
+           FINAL MULTIPLE CHOICE
+      ========================== -->
+      <div
+        id="quiz-game"
+        class="challenge-panel hidden"
+      >
+
+        <div class="challenge-header">
+
+          <div>
+            <p class="eyebrow">
+              Final Challenge
+            </p>
+
+            <h2>
+              Junior Explorer Quiz
+            </h2>
+          </div>
+
+
+          <div class="score-display">
+            Score:
+            <span id="quiz-score">0</span>
+          </div>
+
+        </div>
+
+
+        <p class="challenge-instructions">
+          One last test before you earn your Junior Explorer badge.
+        </p>
+
+
+        <div class="question-card">
+
+          <p class="question-number">
+            Question
+            <span id="quiz-question-number">1</span>
+            of 5
+          </p>
+
+          <h3 id="quiz-question">
+            Quiz question appears here.
+          </h3>
+
+
+          <div
+            id="quiz-options"
+            class="answer-grid"
+          >
+            <!-- JavaScript inserts answers -->
+          </div>
+
+
+          <div
+            id="quiz-feedback"
+            class="feedback"
+          ></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       RESULTS SCREEN
+  ========================== -->
+  <section id="results-screen" class="screen">
+
+    <div class="results-container">
+
+      <p class="eyebrow">
+        Mission Complete
+      </p>
+
+      <h1>
+        Junior Explorer
+      </h1>
+
+
+      <div class="explorer-badge">
+
+        <div class="badge-symbol">
+          ★
+        </div>
+
+        <p>
+          CRITICAL MINERAL
+        </p>
+
+        <strong>
+          EXPLORER
+        </strong>
+
+      </div>
+
+
+      <h2>
+        Congratulations!
+      </h2>
+
+      <p>
+        You explored Canada, discovered critical minerals and completed
+        the Mineral Challenge.
+      </p>
+
+
+      <div class="final-score-box">
+
+        <p>
+          Your Final Score
+        </p>
+
+        <div class="big-score">
+
+          <span id="final-score">
+            0
+          </span>
+
+          <span>
+            /
+          </span>
+
+          <span id="maximum-score">
+            15
+          </span>
+
+        </div>
+
+        <p id="score-message">
+          Great exploring!
+        </p>
+
+      </div>
+
+
+      <div class="screenshot-message">
+
+        <h3>
+          Save Your Achievement
+        </h3>
+
+        <p>
+          Take a screenshot of this page to show that you completed
+          the Critical Mineral Quest.
+        </p>
+
+      </div>
+
+
+      <button
+        id="restart-button"
+        class="secondary-button"
+      >
+        Play Again
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       FOOTER
+  ========================== -->
+  <footer>
+
+    <p>
+      Critical Mineral Quest: Explore Canada
+    </p>
+
+    <p>
+      Educational game created for young explorers.
+    </p>
+
+  </footer>
+
+
+  <!-- Our JavaScript file -->
+  <script src="script.js"></script>
+
+</body>
+</html>
